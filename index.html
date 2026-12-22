@@ -375,11 +375,6 @@
   .standings-legend i.loss { background: var(--brick); opacity: 0.55; }
   .standings-legend i.correct { background: var(--gold); }
   .standings-legend i.incorrect { background: var(--brick); }
-  .standings table.hist { display: none; }
-  .standings.table-mode table.hist { display: table; }
-  .standings.table-mode .standings-legend,
-  .standings.table-mode #standingsChart,
-  .standings.table-mode #accuracyChart { display: none; }
 
   @media (max-width: 560px) {
     .standing-row { grid-template-columns: 84px 1fr 40px; gap: 8px; }
@@ -616,6 +611,88 @@
     .split-row { grid-template-columns: 88px 1fr 80px; gap: 8px; }
     .tabbar button { padding: 15px 8px 14px; }
   }
+  .stat .sub { margin-top: 3px; font-size: 11px; color: var(--muted); min-height: 14px; }
+  .fine-print { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+  .split-row .lbl.best { color: var(--gold); }
+  .split-row .lbl.worst { color: var(--brick); }
+  .split-row.you { background: var(--surface-2); border-radius: 6px; margin: 0 -6px; padding: 5px 6px; }
+  #compareHeadline { color: var(--text); font-weight: 600; font-size: 13px; }
+
+  .wrap[data-tab="standings"] [data-view="standings"] { display: block; }
+  .seg {
+    display: flex;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+    margin-bottom: 18px;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 11px 4px;
+  }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .std-note { margin: -6px 0 14px; }
+  .std-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 12px 6px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .std-card h3 {
+    font-family: "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 16px;
+    margin: 0 0 6px;
+  }
+  .std-card .standings-sub { margin: -2px 0 8px; }
+  table.std { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.std th, table.std td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  table.std tr:last-child td { border-bottom: 0; }
+  table.std th { color: var(--muted); font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  table.std th.l, table.std td.l { text-align: left; }
+  table.std td.rk { color: var(--muted); font-weight: 700; width: 22px; text-align: left; }
+  table.std td.rk.seed { color: var(--text); }
+  table.std td.pct { font-weight: 700; }
+  table.std td.dim { color: var(--muted); }
+  table.std td.team { width: 100%; }
+  table.std .standing-team { font-size: 13px; }
+  table.std tr.cut td {
+    padding: 2px 4px;
+    border-bottom: 2px dashed var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+  }
+  .tag-div {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    background: var(--gold-bg);
+    border-radius: 999px;
+    padding: 1px 5px;
+    margin-left: 2px;
+  }
+  @media (max-width: 560px) {
+    .tabbar button { font-size: 12px; letter-spacing: 0.03em; padding-left: 2px; padding-right: 2px; }
+    .seg button { font-size: 11.5px; letter-spacing: 0.03em; }
+    table.std { font-size: 12.5px; }
+    table.std th, table.std td { padding: 7px 3px; }
+  }
 </style>
 
 <div class="wrap" id="app" data-tab="picks">
@@ -666,70 +743,61 @@
 
   <div data-view="stats">
     <div class="stat-row">
-      <div class="stat"><div class="num" id="statStreak">—</div><div class="label">Current streak</div></div>
-      <div class="stat"><div class="num" id="statBestStreak">—</div><div class="label">Best win streak</div></div>
-      <div class="stat"><div class="num" id="statBestWeek">—</div><div class="label" id="statBestWeekLbl">Best week</div></div>
-      <div class="stat"><div class="num" id="statWorstWeek">—</div><div class="label" id="statWorstWeekLbl">Worst week</div></div>
+      <div class="stat"><div class="num" id="statLast3">—</div><div class="label">Last 3 weeks</div><div class="sub" id="statLast3Sub"></div></div>
+      <div class="stat"><div class="num" id="statStreak">—</div><div class="label">Current streak</div><div class="sub" id="statStreakSub"></div></div>
+      <div class="stat"><div class="num" id="statBestWeek">—</div><div class="label">Best week</div><div class="sub" id="statBestWeekSub"></div></div>
+      <div class="stat"><div class="num" id="statUpsets">—</div><div class="label">Upset picks</div><div class="sub" id="statUpsetsSub"></div></div>
     </div>
 
     <div class="history">
-      <h2>Week by Week</h2>
-      <div class="overflow">
-        <table class="hist">
-          <thead><tr><th>Week</th><th>Record</th><th>Pct</th></tr></thead>
-          <tbody id="histBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="standings" id="splitSection">
-      <div class="standings-head"><h2>Where Your Picks Hit</h2></div>
-      <div class="standings-sub">Your accuracy on games that have a final result, split a few ways.</div>
+      <div class="standings-head"><h2>How You Stack Up</h2></div>
+      <div class="standings-sub" id="compareHeadline"></div>
       <div class="standings-legend">
         <span><i class="correct"></i>Correct</span>
         <span><i class="incorrect"></i>Incorrect</span>
       </div>
+      <div id="compareRows"></div>
+      <div class="fine-print">Scored on the same games you picked. "Better record" takes the team with the better record going into that game, or the home team when records are even.</div>
+    </div>
+
+    <div class="standings">
+      <div class="standings-head"><h2>Week by Week</h2></div>
+      <div class="standings-sub" id="weeksSub">Newest week first.</div>
+      <div id="weekRows"></div>
+    </div>
+
+    <div class="standings">
+      <div class="standings-head"><h2>Where Your Picks Hit</h2></div>
+      <div class="standings-sub">Your accuracy on finished games, split a few ways.</div>
+      <div class="split-group"><h3>Favorite or upset (by record going in)</h3><div id="recordSplit"></div></div>
       <div class="split-group"><h3>By the side you picked</h3><div id="sideSplit"></div></div>
       <div class="split-group"><h3>By game day</h3><div id="daySplit"></div></div>
     </div>
 
-    <div class="standings" id="standingsSection">
+    <div class="standings">
       <div class="standings-head">
-        <h2>Predicted Records by Team</h2>
-        <button class="btn" id="standingsToggle">View as Table</button>
+        <h2>Teams You Read Best</h2>
+        <button class="btn" id="teamsToggle">Show all teams</button>
       </div>
-      <div class="standings-sub">How often you picked each team to win vs. lose, across every game on their schedule.</div>
-      <div class="standings-legend">
-        <span><i class="win"></i>Picked to win</span>
-        <span><i class="loss"></i>Picked to lose</span>
+      <div class="standings-sub">Your record on games each team played, whichever side you picked. Teams with at least 4 finished games.</div>
+      <div id="teamsBest"></div>
+      <div id="teamsWorstWrap">
+        <div class="split-group"><h3>Teams that trip you up</h3><div id="teamsWorst"></div></div>
       </div>
-      <div id="standingsChart"></div>
-      <div class="overflow">
-        <table class="hist">
-          <thead><tr><th>Team</th><th>Predicted Record</th><th>Win %</th></tr></thead>
-          <tbody id="standingsBody"></tbody>
-        </table>
-      </div>
+      <div id="teamsAll" hidden></div>
     </div>
+  </div>
 
-    <div class="standings" id="accuracySection">
-      <div class="standings-head">
-        <h2>Pick Accuracy by Team</h2>
-        <button class="btn" id="accuracyToggle">View as Table</button>
-      </div>
-      <div class="standings-sub">Of the games you've called for each team, how many you actually got right.</div>
-      <div class="standings-legend">
-        <span><i class="correct"></i>Correct</span>
-        <span><i class="incorrect"></i>Incorrect</span>
-      </div>
-      <div id="accuracyChart"></div>
-      <div class="overflow">
-        <table class="hist">
-          <thead><tr><th>Team</th><th>Record</th><th>Accuracy</th></tr></thead>
-          <tbody id="accuracyBody"></tbody>
-        </table>
-      </div>
+  <div data-view="standings">
+    <div class="seg" role="group" aria-label="Standings view">
+      <button type="button" data-std="overall" aria-pressed="true">Overall</button>
+      <button type="button" data-std="AFC" aria-pressed="false">AFC</button>
+      <button type="button" data-std="NFC" aria-pressed="false">NFC</button>
+      <button type="button" data-std="div" aria-pressed="false">Divisions</button>
     </div>
+    <div class="data-note std-note" id="stdNote"></div>
+    <div id="stdArea"></div>
+    <div class="fine-print" id="stdFine"></div>
   </div>
 
   <div data-view="friends">
@@ -780,6 +848,7 @@
   <div class="tabbar-inner">
     <button data-go="picks" aria-current="page">Picks</button>
     <button data-go="stats">Stats</button>
+    <button data-go="standings">Standings</button>
     <button data-go="friends">Friends</button>
   </div>
 </nav>
@@ -1413,7 +1482,7 @@
   var weekBySeason = {};
   var currentWeek = pickCurrentWeek(currentSeason);
 
-  var VIEWS = ['picks', 'stats', 'friends'];
+  var VIEWS = ['picks', 'stats', 'standings', 'friends'];
   var currentView = 'picks';
   try {
     var savedView = sessionStorage.getItem('gp-view');
@@ -1505,19 +1574,6 @@
       n++;
     }
     return { total: list.length, best: best, cur: n, curType: type };
-  }
-
-  function computeWeekExtremes() {
-    var best = null, worst = null;
-    weeksAvailable().forEach(function (w) {
-      var r = computeWeekRecord(w), n = r.c + r.i;
-      if (!n) return;
-      var pct = r.c / n;
-      var entry = { week: w, c: r.c, i: r.i, t: r.t, pct: pct };
-      if (!best || pct > best.pct || (pct === best.pct && r.c > best.c)) best = entry;
-      if (!worst || pct < worst.pct || (pct === worst.pct && r.i > worst.i)) worst = entry;
-    });
-    return { best: best, worst: worst };
   }
 
   // ---------------------------------------------------------------------
@@ -1722,41 +1778,86 @@
   // ---------------------------------------------------------------------
   // Stats tab
   // ---------------------------------------------------------------------
-  function renderStreaks() {
-    var s = computeStreaks(), ext = computeWeekExtremes();
-    document.getElementById('statStreak').textContent = s.total ? (s.curType === 'c' ? 'W' : 'L') + s.cur : '—';
-    document.getElementById('statBestStreak').textContent = s.total ? String(s.best) : '—';
-    document.getElementById('statBestWeek').textContent = ext.best ? fmtRecord(ext.best.c, ext.best.i, ext.best.t) : '—';
-    document.getElementById('statBestWeekLbl').textContent = ext.best ? 'Best week (Wk ' + ext.best.week + ')' : 'Best week';
-    document.getElementById('statWorstWeek').textContent = ext.worst ? fmtRecord(ext.worst.c, ext.worst.i, ext.worst.t) : '—';
-    document.getElementById('statWorstWeekLbl').textContent = ext.worst ? 'Worst week (Wk ' + ext.worst.week + ')' : 'Worst week';
+  var DIVISIONS = [
+    ['AFC', 'East', ['BUF', 'MIA', 'NE', 'NYJ']],
+    ['AFC', 'North', ['BAL', 'CIN', 'CLE', 'PIT']],
+    ['AFC', 'South', ['HOU', 'IND', 'JAX', 'TEN']],
+    ['AFC', 'West', ['DEN', 'KC', 'LV', 'LAC']],
+    ['NFC', 'East', ['DAL', 'NYG', 'PHI', 'WAS']],
+    ['NFC', 'North', ['CHI', 'DET', 'GB', 'MIN']],
+    ['NFC', 'South', ['ATL', 'CAR', 'NO', 'TB']],
+    ['NFC', 'West', ['ARI', 'LAR', 'SF', 'SEA']]
+  ];
+  var TEAM_DIV = {};
+  DIVISIONS.forEach(function (d) {
+    d[2].forEach(function (a) { TEAM_DIV[ABBR[a]] = { conf: d[0], div: d[0] + ' ' + d[1] }; });
+  });
+
+  function wpct(w, l, t) { var n = w + l + t; return n ? (w + t / 2) / n : 0; }
+  function pct3(w, l, t) {
+    if (!(w + l + t)) return '—';
+    var p = wpct(w, l, t);
+    return p >= 1 ? '1.000' : p.toFixed(3).replace(/^0/, '');
   }
 
-  function renderHistory() {
-    var body = document.getElementById('histBody');
-    body.innerHTML = '';
-    weeksAvailable().forEach(function (w) {
-      var rec = computeWeekRecord(w);
-      var tr = mk('tr');
-      tr.appendChild(mk('td', null, 'Week ' + w));
-      tr.appendChild(mk('td', null, fmtRecord(rec.c, rec.i, rec.t)));
-      tr.appendChild(mk('td', null, pctText(rec.c, rec.i)));
-      body.appendChild(tr);
+  // Only games with an official final count toward team records.
+  function officialGames(season) {
+    return (season === 2025 ? S25_LIST : DEFAULT_LIST)
+      .filter(function (g) { return !!OFFICIAL[gkey(g)]; })
+      .sort(function (a, b) { return a.week - b.week || chronoKey(a).localeCompare(chronoKey(b)); });
+  }
+
+  // Each team's record going into a given week, from official results only.
+  function recordsBefore(season) {
+    var snaps = {}, cur = {}, maxW = 0;
+    Object.keys(TEAM_INFO).forEach(function (n) { cur[n] = { w: 0, l: 0, t: 0 }; });
+    var byWeek = {};
+    officialGames(season).forEach(function (g) {
+      (byWeek[g.week] = byWeek[g.week] || []).push(g);
+      if (g.week > maxW) maxW = g.week;
     });
+    function copy() { var o = {}; Object.keys(cur).forEach(function (n) { o[n] = { w: cur[n].w, l: cur[n].l, t: cur[n].t }; }); return o; }
+    for (var w = 1; w <= maxW + 1; w++) {
+      snaps[w] = copy();
+      (byWeek[w] || []).forEach(function (g) {
+        var r = OFFICIAL[gkey(g)];
+        if (r === 'tie') { cur[g.away].t++; cur[g.home].t++; }
+        else { cur[r === 'away' ? g.away : g.home].w++; cur[r === 'away' ? g.home : g.away].l++; }
+      });
+    }
+    return function (week, team) {
+      var s = snaps[Math.max(1, Math.min(week, maxW + 1))];
+      return (s && s[team]) || { w: 0, l: 0, t: 0 };
+    };
+  }
+
+  // 'better' = picked the team with the better record going in, 'upset' = the worse one, 'even' = same.
+  function matchupOf(g, before) {
+    var ra = before(g.week, g.away), rh = before(g.week, g.home);
+    var pa = wpct(ra.w, ra.l, ra.t), ph = wpct(rh.w, rh.l, rh.t);
+    var favored = pa > ph ? 'away' : (ph > pa ? 'home' : null);
+    return { favored: favored, type: !favored ? 'even' : (g.pick === favored ? 'better' : 'upset') };
+  }
+
+  function tally(list) {
+    var r = { c: 0, i: 0 };
+    list.forEach(function (g) { r[verdict(g)]++; });
+    return r;
   }
 
   function renderSplitRows(container, rows) {
     container.innerHTML = '';
-    var any = rows.some(function (r) { return r[1].c + r[1].i > 0; });
+    var any = rows.some(function (r) { return r.rec.c + r.rec.i > 0; });
     if (!any) {
-      container.appendChild(mk('div', 'empty', 'Shows up once games have results.'));
+      container.appendChild(mk('div', 'empty', 'Shows up once games you picked have results.'));
       return;
     }
     rows.forEach(function (r) {
-      var c = r[1].c, i = r[1].i, total = c + i;
-      var row = mk('div', 'split-row');
-      row.title = r[0] + ': ' + c + ' correct, ' + i + ' incorrect';
-      row.appendChild(mk('div', null, r[0]));
+      var c = r.rec.c, i = r.rec.i, total = c + i;
+      var row = mk('div', 'split-row' + (r.cls ? ' ' + r.cls : ''));
+      row.title = (r.title || r.label) + ': ' + c + ' correct, ' + i + ' incorrect';
+      if (r.node) row.appendChild(r.node);
+      else row.appendChild(mk('div', 'lbl' + (r.lblCls ? ' ' + r.lblCls : ''), r.label));
       var bar = mk('div', 'standing-bar');
       var good = mk('div', 'standing-fill-correct');
       good.style.width = (total ? (c / total) * 100 : 0) + '%';
@@ -1770,37 +1871,96 @@
     });
   }
 
-  function renderSplits() {
-    var side = { home: { c: 0, i: 0 }, away: { c: 0, i: 0 } };
-    var days = { Thursday: { c: 0, i: 0 }, Sunday: { c: 0, i: 0 }, Monday: { c: 0, i: 0 }, Other: { c: 0, i: 0 } };
-    decidedGames().forEach(function (g) {
-      var k = verdict(g) === 'c' ? 'c' : 'i';
-      side[g.pick][k]++;
-      var d = parseDate(g.date).getDay();
-      days[d === 4 ? 'Thursday' : d === 0 ? 'Sunday' : d === 1 ? 'Monday' : 'Other'][k]++;
+  function weekRows() {
+    return weeksAvailable()
+      .map(function (w) { var r = computeWeekRecord(w); return { week: w, c: r.c, i: r.i, t: r.t }; })
+      .filter(function (r) { return r.c + r.i > 0; });
+  }
+
+  function renderStatTiles(decided, before) {
+    var weeks = weekRows();
+    var season = tally(decided);
+    var last3 = weeks.slice(-3).reduce(function (a, r) { return { c: a.c + r.c, i: a.i + r.i }; }, { c: 0, i: 0 });
+    document.getElementById('statLast3').textContent = pctText(last3.c, last3.i);
+    document.getElementById('statLast3Sub').textContent = weeks.length
+      ? last3.c + '-' + last3.i + ' · season ' + pctText(season.c, season.i) : '';
+
+    var s = computeStreaks();
+    document.getElementById('statStreak').textContent = s.total ? (s.curType === 'c' ? 'W' : 'L') + s.cur : '—';
+    document.getElementById('statStreakSub').textContent = s.total ? 'Best run: ' + s.best + ' right' : '';
+
+    var best = null;
+    weeks.forEach(function (r) {
+      var p = r.c / (r.c + r.i);
+      if (!best || p > best.p || (p === best.p && r.c > best.c)) best = { week: r.week, c: r.c, i: r.i, t: r.t, p: p };
     });
-    renderSplitRows(document.getElementById('sideSplit'), [['Picked home', side.home], ['Picked away', side.away]]);
-    renderSplitRows(document.getElementById('daySplit'), [
-      ['Thursday', days.Thursday], ['Sunday', days.Sunday], ['Monday', days.Monday], ['Other days', days.Other]
+    document.getElementById('statBestWeek').textContent = best ? fmtRecord(best.c, best.i, best.t) : '—';
+    document.getElementById('statBestWeekSub').textContent = best ? 'Week ' + best.week + ' · ' + pctText(best.c, best.i) : '';
+
+    var ups = tally(decided.filter(function (g) { return matchupOf(g, before).type === 'upset'; }));
+    document.getElementById('statUpsets').textContent = ups.c + ups.i ? ups.c + '-' + ups.i : '—';
+    document.getElementById('statUpsetsSub').textContent = ups.c + ups.i ? 'Picked the worse record' : 'None yet';
+  }
+
+  function renderCompare(decided, before) {
+    var you = tally(decided), home = { c: 0, i: 0 }, better = { c: 0, i: 0 };
+    decided.forEach(function (g) {
+      var r = resultOf(g);
+      home[r === 'home' ? 'c' : 'i']++;
+      var fav = matchupOf(g, before).favored || 'home';
+      better[r === fav ? 'c' : 'i']++;
+    });
+    var head = document.getElementById('compareHeadline');
+    if (!decided.length) head.textContent = 'Fills in once games you picked have results.';
+    else {
+      var d = you.c - better.c;
+      head.textContent = d > 0 ? 'You\'re ' + d + ' game' + (d === 1 ? '' : 's') + ' ahead of just picking the better record.'
+        : d < 0 ? 'You\'re ' + (-d) + ' game' + (d === -1 ? '' : 's') + ' behind just picking the better record.'
+        : 'You\'re dead even with just picking the better record.';
+    }
+    renderSplitRows(document.getElementById('compareRows'), [
+      { label: 'You', rec: you, cls: 'you' },
+      { label: 'Better record', rec: better },
+      { label: 'Always home', rec: home }
     ]);
   }
 
-  function computePredictedRecords() {
-    var records = {};
-    Object.keys(TEAM_INFO).forEach(function (name) { records[name] = { w: 0, l: 0 }; });
-    sgames().forEach(function (g) {
-      if (!g.pick) return;
-      var winner = g.pick === 'home' ? g.home : g.away;
-      var loser = g.pick === 'home' ? g.away : g.home;
-      if (!records[winner]) records[winner] = { w: 0, l: 0 };
-      if (!records[loser]) records[loser] = { w: 0, l: 0 };
-      records[winner].w++;
-      records[loser].l++;
+  function renderWeekRows() {
+    var weeks = weekRows();
+    var bestP = -1, worstP = 2;
+    weeks.forEach(function (r) { var p = r.c / (r.c + r.i); if (p > bestP) bestP = p; if (p < worstP) worstP = p; });
+    var tot = weeks.reduce(function (a, r) { return { c: a.c + r.c, i: a.i + r.i }; }, { c: 0, i: 0 });
+    document.getElementById('weeksSub').textContent = weeks.length > 1
+      ? 'Newest week first. Season average ' + pctText(tot.c, tot.i) + '. Gold is your best week, red your worst.'
+      : 'Newest week first.';
+    renderSplitRows(document.getElementById('weekRows'), weeks.slice().reverse().map(function (r) {
+      var p = r.c / (r.c + r.i);
+      var tag = weeks.length > 1 && bestP !== worstP ? (p === bestP ? 'best' : (p === worstP ? 'worst' : '')) : '';
+      return { label: 'Week ' + r.week, rec: { c: r.c, i: r.i }, lblCls: tag };
+    }));
+  }
+
+  function renderSplits(decided, before) {
+    var side = { home: [], away: [] }, rec = { better: [], upset: [], even: [] };
+    var days = { Thursday: [], Sunday: [], Monday: [], Other: [] };
+    decided.forEach(function (g) {
+      side[g.pick].push(g);
+      rec[matchupOf(g, before).type].push(g);
+      var d = parseDate(g.date).getDay();
+      days[d === 4 ? 'Thursday' : d === 0 ? 'Sunday' : d === 1 ? 'Monday' : 'Other'].push(g);
     });
-    return Object.keys(records)
-      .map(function (name) { return Object.assign({ name: name }, records[name]); })
-      .filter(function (r) { return r.w + r.l > 0; })
-      .sort(function (a, b) { return b.w - a.w || a.name.localeCompare(b.name); });
+    renderSplitRows(document.getElementById('recordSplit'), [
+      { label: 'Better record', rec: tally(rec.better) },
+      { label: 'Worse record', rec: tally(rec.upset) },
+      { label: 'Even records', rec: tally(rec.even) }
+    ]);
+    renderSplitRows(document.getElementById('sideSplit'), [
+      { label: 'Picked home', rec: tally(side.home) }, { label: 'Picked away', rec: tally(side.away) }
+    ]);
+    renderSplitRows(document.getElementById('daySplit'), [
+      { label: 'Thursday', rec: tally(days.Thursday) }, { label: 'Sunday', rec: tally(days.Sunday) },
+      { label: 'Monday', rec: tally(days.Monday) }, { label: 'Other days', rec: tally(days.Other) }
+    ]);
   }
 
   function teamCell(name) {
@@ -1815,96 +1975,247 @@
     return cell;
   }
 
-  function tableRow(cells) {
-    var tr = mk('tr');
-    cells.forEach(function (c) { tr.appendChild(mk('td', null, c)); });
-    return tr;
-  }
-
-  function renderStandings() {
-    var records = computePredictedRecords();
-    var chart = document.getElementById('standingsChart');
-    var body = document.getElementById('standingsBody');
-    chart.innerHTML = '';
-    body.innerHTML = '';
-
-    if (!records.length) {
-      chart.appendChild(mk('div', 'empty', 'Make some picks first. This fills in as you go.'));
-      return;
-    }
-
-    records.forEach(function (r) {
-      var total = r.w + r.l;
-      var info = teamInfo(r.name);
-
-      var row = mk('div', 'standing-row');
-      row.title = r.name + ': picked to win ' + r.w + ', picked to lose ' + r.l;
-      row.appendChild(teamCell(r.name));
-
-      var bar = mk('div', 'standing-bar');
-      var winFill = mk('div', 'standing-fill-win');
-      winFill.style.setProperty('--seg-color', info.color);
-      winFill.style.width = (total ? (r.w / total) * 100 : 0) + '%';
-      var lossFill = mk('div', 'standing-fill-loss');
-      lossFill.style.width = (total ? (r.l / total) * 100 : 0) + '%';
-      bar.appendChild(winFill);
-      bar.appendChild(lossFill);
-      row.appendChild(bar);
-      row.appendChild(mk('div', 'standing-record', r.w + '-' + r.l));
-      chart.appendChild(row);
-
-      body.appendChild(tableRow([r.name, r.w + '-' + r.l, pctText(r.w, r.l)]));
-    });
-  }
-
-  function computePickAccuracy() {
-    var records = {};
-    sgames().forEach(function (g) {
+  var showAllTeams = false;
+  function renderTeams(decided) {
+    var t = {};
+    decided.forEach(function (g) {
       var v = verdict(g);
-      if (v !== 'c' && v !== 'i') return;
-      var pickedTeam = g.pick === 'home' ? g.home : g.away;
-      if (!records[pickedTeam]) records[pickedTeam] = { c: 0, i: 0 };
-      records[pickedTeam][v]++;
+      [g.away, g.home].forEach(function (n) { (t[n] = t[n] || { c: 0, i: 0 })[v]++; });
     });
-    return Object.keys(records)
-      .map(function (name) { return Object.assign({ name: name }, records[name]); })
+    var all = Object.keys(t).map(function (n) { return { name: n, c: t[n].c, i: t[n].i }; })
       .sort(function (a, b) {
-        var pctA = a.c / (a.c + a.i), pctB = b.c / (b.c + b.i);
-        return pctB - pctA || (b.c + b.i) - (a.c + a.i) || a.name.localeCompare(b.name);
+        return b.c / (b.c + b.i) - a.c / (a.c + a.i) || (b.c + b.i) - (a.c + a.i) || a.name.localeCompare(b.name);
       });
+    function row(r) { return { node: teamCell(r.name), title: r.name, rec: { c: r.c, i: r.i } }; }
+    var enough = all.filter(function (r) { return r.c + r.i >= 4; });
+    var nBest = Math.min(5, Math.ceil(enough.length / 2));
+    var best = enough.slice(0, nBest);
+    var worst = enough.slice(nBest).slice(-5).reverse();
+    var btn = document.getElementById('teamsToggle');
+    btn.hidden = !all.length;
+    btn.textContent = showAllTeams ? 'Show top and bottom' : 'Show all teams';
+    document.getElementById('teamsBest').hidden = showAllTeams;
+    document.getElementById('teamsWorstWrap').hidden = showAllTeams || !worst.length;
+    document.getElementById('teamsAll').hidden = !showAllTeams;
+    if (!best.length) {
+      var box = document.getElementById('teamsBest');
+      box.innerHTML = '';
+      box.appendChild(mk('div', 'empty', 'Shows up once teams have 4 finished games you picked.'));
+    } else {
+      renderSplitRows(document.getElementById('teamsBest'), best.map(row));
+    }
+    renderSplitRows(document.getElementById('teamsWorst'), worst.map(row));
+    renderSplitRows(document.getElementById('teamsAll'), all.map(row));
   }
 
-  function renderAccuracy() {
-    var records = computePickAccuracy();
-    var chart = document.getElementById('accuracyChart');
-    var body = document.getElementById('accuracyBody');
-    chart.innerHTML = '';
-    body.innerHTML = '';
+  function renderStatsTab() {
+    var decided = decidedGames();
+    var before = recordsBefore(currentSeason);
+    renderStatTiles(decided, before);
+    renderCompare(decided, before);
+    renderWeekRows();
+    renderSplits(decided, before);
+    renderTeams(decided);
+  }
 
-    if (!records.length) {
-      chart.appendChild(mk('div', 'empty', 'No finished games with picks yet. This fills in automatically.'));
+  // ---------------------------------------------------------------------
+  // Standings tab (real NFL standings, worked out from the official results above)
+  // ---------------------------------------------------------------------
+  var stdView = 'overall';
+  try {
+    var savedStd = sessionStorage.getItem('gp-std');
+    if (['overall', 'AFC', 'NFC', 'div'].indexOf(savedStd) >= 0) stdView = savedStd;
+  } catch (e) {}
+
+  function computeStandings(season) {
+    var T = {};
+    Object.keys(TEAM_INFO).forEach(function (n) {
+      T[n] = { name: n, w: 0, l: 0, t: 0, dw: 0, dl: 0, dt: 0, cw: 0, cl: 0, ct: 0, pf: 0, pa: 0, scored: false, seq: [], opp: {} };
+    });
+    officialGames(season).forEach(function (g) {
+      var a = T[g.away], h = T[g.home];
+      if (!a || !h || !TEAM_DIV[g.away] || !TEAM_DIV[g.home]) return;
+      var r = OFFICIAL[gkey(g)];
+      var sameDiv = TEAM_DIV[g.away].div === TEAM_DIV[g.home].div;
+      var sameConf = TEAM_DIV[g.away].conf === TEAM_DIV[g.home].conf;
+      function add(team, opp, res) {
+        team[res]++;
+        if (sameDiv) team['d' + res]++;
+        if (sameConf) team['c' + res]++;
+        team.seq.push(res);
+        var o = team.opp[opp] || (team.opp[opp] = { w: 0, l: 0, t: 0 });
+        o[res]++;
+      }
+      add(a, g.home, r === 'away' ? 'w' : (r === 'home' ? 'l' : 't'));
+      add(h, g.away, r === 'home' ? 'w' : (r === 'away' ? 'l' : 't'));
+      var sc = SCORES[gkey(g)];
+      if (sc) { a.pf += sc[0]; a.pa += sc[1]; h.pf += sc[1]; h.pa += sc[0]; a.scored = h.scored = true; }
+    });
+    return T;
+  }
+
+  function tp(x) { return wpct(x.w, x.l, x.t); }
+
+  // Simplified tiebreakers: head-to-head among the tied teams, then division record
+  // (only when all are in one division), then conference record (only when all are in one conference).
+  function breakTie(group, T) {
+    if (group.length < 2) return group;
+    function h2h(n) {
+      var w = 0, l = 0, t = 0;
+      group.forEach(function (o) { var r = o !== n && T[n].opp[o]; if (r) { w += r.w; l += r.l; t += r.t; } });
+      return (w + l + t) ? wpct(w, l, t) : null;
+    }
+    var hh = {};
+    group.forEach(function (n) { hh[n] = h2h(n); });
+    var oneDiv = group.every(function (n) { return TEAM_DIV[n].div === TEAM_DIV[group[0]].div; });
+    var oneConf = group.every(function (n) { return TEAM_DIV[n].conf === TEAM_DIV[group[0]].conf; });
+    return group.slice().sort(function (a, b) {
+      var A = T[a], B = T[b];
+      if (hh[a] !== null && hh[b] !== null && hh[a] !== hh[b]) return hh[b] - hh[a];
+      if (oneDiv) { var d = wpct(B.dw, B.dl, B.dt) - wpct(A.dw, A.dl, A.dt); if (d) return d; }
+      if (oneConf) { var c = wpct(B.cw, B.cl, B.ct) - wpct(A.cw, A.cl, A.ct); if (c) return c; }
+      return a.localeCompare(b);
+    });
+  }
+
+  function rankTeams(names, T) {
+    var sorted = names.slice().sort(function (a, b) { return tp(T[b]) - tp(T[a]); });
+    var out = [], i = 0;
+    while (i < sorted.length) {
+      var j = i + 1;
+      while (j < sorted.length && Math.abs(tp(T[sorted[j]]) - tp(T[sorted[i]])) < 1e-9) j++;
+      out = out.concat(breakTie(sorted.slice(i, j), T));
+      i = j;
+    }
+    return out;
+  }
+
+  function divTeams(d) { return d[2].map(function (a) { return ABBR[a]; }); }
+
+  function seedConference(conf, T) {
+    var leaders = [], rest = [];
+    DIVISIONS.forEach(function (d) {
+      if (d[0] !== conf) return;
+      var r = rankTeams(divTeams(d), T);
+      leaders.push(r[0]);
+      rest = rest.concat(r.slice(1));
+    });
+    return rankTeams(leaders, T).concat(rankTeams(rest, T));
+  }
+
+  function streakText(seq) {
+    if (!seq.length) return '—';
+    var last = seq[seq.length - 1], n = 0;
+    for (var k = seq.length - 1; k >= 0 && seq[k] === last; k--) n++;
+    return last.toUpperCase() + n;
+  }
+
+  function diffText(x) {
+    var d = x.pf - x.pa;
+    return d > 0 ? '+' + d : String(d);
+  }
+
+  // cols: list of { h, key } where key picks a cell builder below.
+  function stdTable(cols, names, T, opts) {
+    opts = opts || {};
+    var table = mk('table', 'std');
+    var thead = mk('thead'), hr = mk('tr');
+    cols.forEach(function (c) { hr.appendChild(mk('th', c.l ? 'l' : null, c.h)); });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var body = mk('tbody');
+    names.forEach(function (n, idx) {
+      var x = T[n];
+      var tr = mk('tr');
+      tr.title = n + ': ' + fmtRecord(x.w, x.l, x.t) + ', division ' + fmtRecord(x.dw, x.dl, x.dt) + ', conference ' + fmtRecord(x.cw, x.cl, x.ct);
+      cols.forEach(function (c) {
+        var td;
+        if (c.key === 'rk') {
+          td = mk('td', 'rk' + (opts.seeds && idx < 7 ? ' seed' : ''), String(idx + 1));
+        } else if (c.key === 'team') {
+          td = mk('td', 'l team');
+          var cell = teamCell(n);
+          if (opts.seeds && idx < 4) cell.appendChild(mk('span', 'tag-div', 'DIV'));
+          td.appendChild(cell);
+        } else if (c.key === 'rec') td = mk('td', null, fmtRecord(x.w, x.l, x.t));
+        else if (c.key === 'pct') td = mk('td', 'pct', pct3(x.w, x.l, x.t));
+        else if (c.key === 'div') td = mk('td', 'dim', fmtRecord(x.dw, x.dl, x.dt));
+        else if (c.key === 'conf') td = mk('td', 'dim', fmtRecord(x.cw, x.cl, x.ct));
+        else if (c.key === 'strk') td = mk('td', 'dim', streakText(x.seq));
+        else if (c.key === 'diff') td = mk('td', 'dim', diffText(x));
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+      if (opts.seeds && idx === 6 && names.length > 7) {
+        var cut = mk('tr', 'cut');
+        var cell = mk('td', null, 'Playoff line');
+        cell.colSpan = cols.length;
+        cut.appendChild(cell);
+        body.appendChild(cut);
+      }
+    });
+    table.appendChild(body);
+    return table;
+  }
+
+  function renderStandingsTab() {
+    var season = currentSeason;
+    var T = computeStandings(season);
+    var scored = Object.keys(T).some(function (n) { return T[n].scored; });
+    var area = document.getElementById('stdArea');
+    area.innerHTML = '';
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-std') === stdView));
+    });
+    document.getElementById('stdNote').textContent = season === 2025
+      ? 'Final 2025 regular-season standings'
+      : dataNoteText().replace(/ · odds leans for [^·]*·/, ' ·');
+
+    var played = Object.keys(T).some(function (n) { return T[n].seq.length; });
+    if (!played) {
+      area.appendChild(mk('div', 'empty', 'Standings show up once the first games are final.'));
+      document.getElementById('stdFine').textContent = '';
       return;
     }
 
-    records.forEach(function (r) {
-      var total = r.c + r.i;
-      var row = mk('div', 'standing-row');
-      row.title = r.name + ': ' + r.c + ' correct, ' + r.i + ' incorrect';
-      row.appendChild(teamCell(r.name));
+    var C = {
+      rk: { h: '#', key: 'rk', l: true }, seed: { h: 'Seed', key: 'rk', l: true }, team: { h: 'Team', key: 'team', l: true },
+      rec: { h: 'W-L', key: 'rec' }, pct: { h: 'Pct', key: 'pct' }, div: { h: 'Div', key: 'div' },
+      conf: { h: 'Conf', key: 'conf' }, strk: { h: 'Strk', key: 'strk' }, diff: { h: 'Diff', key: 'diff' }
+    };
+    var hasTies = Object.keys(T).some(function (n) { return T[n].t; });
+    if (hasTies) C.rec.h = 'W-L-T';
 
-      var bar = mk('div', 'standing-bar');
-      var good = mk('div', 'standing-fill-correct');
-      good.style.width = (total ? (r.c / total) * 100 : 0) + '%';
-      var bad = mk('div', 'standing-fill-incorrect');
-      bad.style.width = (total ? (r.i / total) * 100 : 0) + '%';
-      bar.appendChild(good);
-      bar.appendChild(bad);
-      row.appendChild(bar);
-      row.appendChild(mk('div', 'standing-record', r.c + '-' + r.i));
-      chart.appendChild(row);
+    function card(title, sub, table) {
+      var c = mk('div', 'std-card');
+      c.appendChild(mk('h3', null, title));
+      if (sub) c.appendChild(mk('div', 'standings-sub', sub));
+      var o = mk('div', 'overflow');
+      o.appendChild(table);
+      c.appendChild(o);
+      area.appendChild(c);
+    }
 
-      body.appendChild(tableRow([r.name, r.c + '-' + r.i, pctText(r.c, r.i)]));
-    });
+    if (stdView === 'overall') {
+      var cols = [C.rk, C.team, C.rec, C.pct, C.strk];
+      if (scored) cols.push(C.diff);
+      card('League', 'All 32 teams by winning percentage.', stdTable(cols, rankTeams(Object.keys(TEAM_DIV), T), T));
+    } else if (stdView === 'AFC' || stdView === 'NFC') {
+      card(stdView, 'Seeds 1 to 4 go to the division leaders (DIV). Seeds 5 to 7 are the wild cards.',
+        stdTable([C.seed, C.team, C.rec, C.pct, C.conf, C.strk], seedConference(stdView, T), T, { seeds: true }));
+    } else {
+      DIVISIONS.forEach(function (d) {
+        var cols = [C.team, C.rec, C.pct, C.div, C.strk];
+        if (scored) cols.push(C.diff);
+        card(d[0] + ' ' + d[1], null, stdTable(cols, rankTeams(divTeams(d), T), T));
+      });
+    }
+
+    document.getElementById('stdFine').textContent =
+      'Worked out from the official results in this tracker. Ties count as half a win, as the NFL does. ' +
+      'Teams with the same record are ordered by head-to-head, then division record, then conference record. ' +
+      'The NFL uses more tiebreak steps, so close races and playoff seeds here can differ from the official ones.' +
+      (scored ? ' Diff is points scored minus points allowed.' : '');
   }
 
   // ---------------------------------------------------------------------
@@ -2146,11 +2457,8 @@
     renderStats();
     renderLeanBar();
     renderGames();
-    renderStreaks();
-    renderHistory();
-    renderSplits();
-    renderStandings();
-    renderAccuracy();
+    renderStatsTab();
+    renderStandingsTab();
     renderFriends();
   }
 
@@ -2173,14 +2481,16 @@
     render();
   });
 
-  document.getElementById('standingsToggle').addEventListener('click', function () {
-    var tableMode = document.getElementById('standingsSection').classList.toggle('table-mode');
-    this.textContent = tableMode ? 'View as Chart' : 'View as Table';
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+    b.addEventListener('click', function () {
+      stdView = b.getAttribute('data-std');
+      try { sessionStorage.setItem('gp-std', stdView); } catch (e) {}
+      renderStandingsTab();
+    });
   });
-
-  document.getElementById('accuracyToggle').addEventListener('click', function () {
-    var tableMode = document.getElementById('accuracySection').classList.toggle('table-mode');
-    this.textContent = tableMode ? 'View as Chart' : 'View as Table';
+  document.getElementById('teamsToggle').addEventListener('click', function () {
+    showAllTeams = !showAllTeams;
+    renderStatsTab();
   });
 
   document.getElementById('addGameToggle').addEventListener('click', function () {
