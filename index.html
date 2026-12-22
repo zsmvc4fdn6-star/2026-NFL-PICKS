@@ -1153,7 +1153,7 @@
   //   results:  AWAY@HOME:a|h|t   (a = away won, h = home won, t = tie)
   //   leans:    AWAY@HOME:a|h|t:spread   (side the betting line favors)
   // ---------------------------------------------------------------------
-  var DATA_AS_OF = 'Dec 17, 2026';
+  var DATA_AS_OF = 'Dec 22, 2026';
 
   var RESULTS_RAW = {
     1: 'NE@SEA:h SF@LAR:a CHI@CAR:a TB@CIN:h NO@DET:h BUF@HOU:a BAL@IND:a CLE@JAX:h ATL@PIT:h NYJ@TEN:a ARI@LAC:a MIA@LV:h GB@MIN:h WAS@PHI:h DAL@NYG:h DEN@KC:h',
@@ -1169,16 +1169,17 @@
     11: 'IND@HOU:h MIA@BUF:h BAL@CAR:h NO@CHI:h TEN@DAL:h TB@DET:h ARI@KC:h PIT@PHI:h NYJ@LAC:a JAX@NYG:h LV@DEN:h MIN@SF:h CIN@WAS:h',
     12: 'GB@LAR:h CHI@DET:a PHI@DAL:a KC@BUF:h DEN@PIT:h NO@CIN:h BAL@HOU:h NYG@IND:a NYJ@MIA:a ATL@MIN:h TEN@JAX:h NE@LAC:a WAS@ARI:a SEA@SF:h LV@CLE:a CAR@TB:a',
     13: 'KC@LAR:a DET@ATL:a JAX@CHI:h CIN@CLE:h GB@NO:a SF@NYG:a LAC@TB:h WAS@TEN:h PHI@ARI:h MIA@DEN:h CAR@MIN:h BUF@NE:h HOU@PIT:h DAL@SEA:h',
-    14: 'MIN@NE:a TB@BAL:a NO@CAR:h ATL@CLE:h TEN@DET:h CHI@MIA:a DEN@NYJ:a IND@PHI:a HOU@WAS:h LAC@LV:a KC@CIN:h NYG@SEA:h LAR@SF:h BUF@GB:a PIT@JAX:h'
+    14: 'MIN@NE:a TB@BAL:a NO@CAR:h ATL@CLE:h TEN@DET:h CHI@MIA:a DEN@NYJ:a IND@PHI:a HOU@WAS:h LAC@LV:a KC@CIN:h NYG@SEA:h LAR@SF:h BUF@GB:a PIT@JAX:h',
+    15: 'SF@LAC:a SEA@PHI:a CHI@BUF:h CIN@CAR:h MIA@GB:h JAX@HOU:a CLE@NYG:h BAL@PIT:t NO@TB:a IND@TEN:h ATL@WAS:a NYJ@ARI:a DAL@LAR:h DEN@LV:a DET@MIN:a NE@KC:a'
   };
 
   // Only upcoming weeks belong here. Once a week is final, its leans are no longer shown anyway.
   var LEANS_RAW = {
-    15: 'SF@LAC:a:10.5 SEA@PHI:a:11.5 CHI@BUF:h:3 CIN@CAR:a:3.5 MIA@GB:h:13.5 JAX@HOU:h:3.5 CLE@NYG:h:3 BAL@PIT:h:2.5 NO@TB:h:6.5 IND@TEN:h:1.5 ATL@WAS:h:5.5 NYJ@ARI:a:4.5 DAL@LAR:h:3.5 DEN@LV:a:6.5 DET@MIN:h:4.5 NE@KC:h:10.5'
+    16: 'HOU@PHI:a:7 GB@CHI:h:3.5 BUF@DEN:a:3 LAR@SEA:h:3.5 CLE@BAL:h:3 LAC@MIA:a:4.5 ARI@NO:h:6 NE@NYJ:h:3 TEN@LV:h:3 SF@KC:a:2.5 JAX@DAL:a:3.5 NYG@DET:h:6 TB@ATL:a:3 CIN@IND:a:7 WAS@MIN:h:7 CAR@PIT:a:3'
   };
 
   var LEAN_NOTES = {
-    15: 'Lines as of Dec 16, 2026 (VegasInsider consensus, checked against SportsbookReview and FanDuel). They agree on every favorite except Jaguars at Texans, where one book still favors Jacksonville. Sportsbooks can differ by a point or two.'
+    16: 'Lines as of Dec 21, 2026 (VegasInsider consensus, checked against SportsbookReview and CBS Sports/DraftKings). All three agree on every favorite. Sportsbooks can differ by a point or two.'
   };
 
   // Last season (2025): AWAY@HOME:MM-DD:awayScore-homeScore, in the order NFL.com lists them.
