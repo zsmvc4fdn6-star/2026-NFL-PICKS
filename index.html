@@ -1223,7 +1223,7 @@
   //   results:  AWAY@HOME:a|h|t   (a = away won, h = home won, t = tie)
   //   leans:    AWAY@HOME:a|h|t:spread   (side the betting line favors)
   // ---------------------------------------------------------------------
-  var DATA_AS_OF = 'Dec 24, 2026';
+  var DATA_AS_OF = 'Dec 26, 2026';
 
   var RESULTS_RAW = {
     1: 'NE@SEA:h SF@LAR:a CHI@CAR:a TB@CIN:h NO@DET:h BUF@HOU:a BAL@IND:a CLE@JAX:h ATL@PIT:h NYJ@TEN:a ARI@LAC:a MIA@LV:h GB@MIN:h WAS@PHI:h DAL@NYG:h DEN@KC:h',
@@ -1240,16 +1240,17 @@
     12: 'GB@LAR:h CHI@DET:a PHI@DAL:a KC@BUF:h DEN@PIT:h NO@CIN:h BAL@HOU:h NYG@IND:a NYJ@MIA:a ATL@MIN:h TEN@JAX:h NE@LAC:a WAS@ARI:a SEA@SF:h LV@CLE:a CAR@TB:a',
     13: 'KC@LAR:a DET@ATL:a JAX@CHI:h CIN@CLE:h GB@NO:a SF@NYG:a LAC@TB:h WAS@TEN:h PHI@ARI:h MIA@DEN:h CAR@MIN:h BUF@NE:h HOU@PIT:h DAL@SEA:h',
     14: 'MIN@NE:a TB@BAL:a NO@CAR:h ATL@CLE:h TEN@DET:h CHI@MIA:a DEN@NYJ:a IND@PHI:a HOU@WAS:h LAC@LV:a KC@CIN:h NYG@SEA:h LAR@SF:h BUF@GB:a PIT@JAX:h',
-    15: 'SF@LAC:a SEA@PHI:a CHI@BUF:h CIN@CAR:h MIA@GB:h JAX@HOU:a CLE@NYG:h BAL@PIT:t NO@TB:a IND@TEN:h ATL@WAS:a NYJ@ARI:a DAL@LAR:h DEN@LV:a DET@MIN:a NE@KC:a'
+    15: 'SF@LAC:a SEA@PHI:a CHI@BUF:h CIN@CAR:h MIA@GB:h JAX@HOU:a CLE@NYG:h BAL@PIT:t NO@TB:a IND@TEN:h ATL@WAS:a NYJ@ARI:a DAL@LAR:h DEN@LV:a DET@MIN:a NE@KC:a',
+    16: 'HOU@PHI:a GB@CHI:h BUF@DEN:a LAR@SEA:h'
   };
 
   // Only upcoming weeks belong here. Once a week is final, its leans are no longer shown anyway.
   var LEANS_RAW = {
-    16: 'HOU@PHI:a:6.5 GB@CHI:h:3.5 BUF@DEN:a:3 LAR@SEA:h:3.5 CLE@BAL:h:3 LAC@MIA:a:4.5 ARI@NO:h:6.5 NE@NYJ:h:2.5 TEN@LV:h:3 SF@KC:a:3 JAX@DAL:a:3.5 NYG@DET:h:6 TB@ATL:a:3 CIN@IND:a:7.5 WAS@MIN:h:7 CAR@PIT:a:3'
+    16: 'HOU@PHI:a:6.5 GB@CHI:h:3.5 BUF@DEN:a:3 LAR@SEA:h:3.5 CLE@BAL:h:3 LAC@MIA:a:4.5 ARI@NO:h:6.5 NE@NYJ:h:3 TEN@LV:h:3 SF@KC:a:2.5 JAX@DAL:a:3.5 NYG@DET:h:6 TB@ATL:a:3 CIN@IND:a:8.5 WAS@MIN:h:7 CAR@PIT:a:2.5'
   };
 
   var LEAN_NOTES = {
-    16: 'Lines as of Dec 24, 2026 (OOSTA line moves, checked against VegasInsider consensus). Both agree on every favorite. Sportsbooks can differ by a point or two.'
+    16: 'Lines as of Dec 26, 2026 (VegasInsider consensus, checked against bet365 via FOX Sports). Both agree on every favorite. Sportsbooks can differ by a point or two.'
   };
 
   // Last season (2025): AWAY@HOME:MM-DD:awayScore-homeScore, in the order NFL.com lists them.
